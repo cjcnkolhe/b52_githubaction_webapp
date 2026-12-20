@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Education Digital App</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        header {
+            background-color: #173b70;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #245493;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .welcome h2 {
+            color: #173b70;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            width: 250px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px #cccccc;
+        }
+
+        .card h3 {
+            color: #245493;
+        }
+
+        .card p {
+            color: #555555;
+        }
+
+        .card button {
+            background-color: #245493;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #173b70;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Application Header -->
+    <header>
+        <h1>Education Digital App</h1>
+        <p>Learn Today, Lead Tomorrow</p>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#materials">Study Materials</a>
+        <a href="#assignments">Assignments</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section class="welcome" id="home">
+        <h2>Welcome to Education Digital App</h2>
+        <p>
+            Your online learning platform for courses,
+            study materials and assignments.
+        </p>
+    </section>
+
+    <!-- Application Features -->
+    <div class="container" id="courses">
+
+        <div class="card">
+            <h3>Online Courses</h3>
+            <p>Learn Java, Python, AWS, DevOps and more.</p>
+            <button onclick="showMessage('Online Courses')">
+                Explore Courses
+            </button>
+        </div>
+
+        <div class="card" id="materials">
+            <h3>Study Materials</h3>
+            <p>Access notes, tutorials and practical examples.</p>
+            <button onclick="showMessage('Study Materials')">
+                View Materials
+            </button>
+        </div>
+
+        <div class="card" id="assignments">
+            <h3>Assignments</h3>
+            <p>Practice technical topics and complete assignments.</p>
+            <button onclick="showMessage('Assignments')">
+                View Assignments
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Student Support</h3>
+            <p>Get help with your learning and technical questions.</p>
+            <button onclick="showMessage('Student Support')">
+                Get Support
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Contact Section -->
+    <section class="welcome" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: support@educationapp.com</p>
+        <p>Website: Education Digital App</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright &copy; 2026 Education Digital App</p>
+        <p>All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript Function -->
+    <script>
+        function showMessage(feature) {
+            alert("Welcome to " + feature);
+        }
+    </script>
+
+</body>
+</html>
