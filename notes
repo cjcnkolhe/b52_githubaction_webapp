@@ -437,45 +437,56 @@ Replace:
 
 
 ============================================================
-STEP 8: INSTALL APACHE WEB SERVER
+STEP 8: INSTALL APACHE WEB SERVER ON UBUNTU
 ============================================================
 
-After connecting to EC2, execute the following commands.
+After connecting to the Ubuntu EC2 instance using SSH,
+execute the following commands.
 
 
 1. Update packages:
 
-   sudo yum update -y
+   sudo apt update -y
 
 
-2. Install Apache:
+2. Upgrade installed packages:
 
-   sudo yum install httpd -y
-
-
-3. Start Apache:
-
-   sudo systemctl start httpd
+   sudo apt upgrade -y
 
 
-4. Enable Apache:
+3. Install Apache:
 
-   sudo systemctl enable httpd
-
-
-5. Check Apache status:
-
-   sudo systemctl status httpd
+   sudo apt install apache2 -y
 
 
-6. Set website directory permission:
+4. Start Apache:
 
-   sudo chown -R ec2-user:ec2-user /var/www/html
+   sudo systemctl start apache2
+
+
+5. Enable Apache:
+
+   sudo systemctl enable apache2
+
+
+6. Check Apache status:
+
+   sudo systemctl status apache2
+
+
+7. Set website directory permission:
+
+   sudo chown -R ubuntu:ubuntu /var/www/html
 
 
 Apache website directory:
 
    /var/www/html
+
+
+Apache service name:
+
+   apache2
 
 
 ============================================================
@@ -509,7 +520,7 @@ SECRET 2:
 
    Name  : EC2_USER
 
-   Value : ec2-user
+   Value : ubuntu
 
 
 SECRET 3:
@@ -573,7 +584,7 @@ on:
   push:
 
     branches:
-      - master
+      - main
 
 
 # Define deployment job
@@ -591,7 +602,7 @@ jobs:
         uses: actions/checkout@v3
 
 
-      # Step 2: Copy index.html to EC2
+      # Step 2: Copy index.html to Ubuntu EC2
       - name: Copy files via SCP
         uses: appleboy/scp-action@v0.1.7
 
@@ -600,7 +611,7 @@ jobs:
           # EC2 public IP
           host: ${{ secrets.EC2_HOST }}
 
-          # EC2 login username
+          # Ubuntu EC2 login username
           username: ${{ secrets.EC2_USER }}
 
           # EC2 private key
@@ -647,7 +658,7 @@ STEP 12: CHECK GITHUB ACTIONS
 
 3. Find the workflow:
 
-   Deploy Education Digital App
+   Deploy Education App
 
 4. Click the workflow run.
 
@@ -679,6 +690,11 @@ Expected website:
    Education App
 
 
+IMPORTANT:
+
+Make sure the EC2 Security Group allows inbound HTTP
+traffic on port 80.
+
 
 ============================================================
 STEP 14: UPDATE WEBSITE AUTOMATICALLY
@@ -696,7 +712,7 @@ OLD CODE:
 
 NEW CODE:
 
-   <h1>Welcome to VEDIT Education  App</h1>
+   <h1>Welcome to VEDIT Education App</h1>
 
 
 Save the file.
@@ -716,12 +732,12 @@ Execute the following commands:
 
 3. Push changes:
 
-   git push origin master
+   git push origin main
 
 
 Now GitHub Actions automatically starts again.
 
-It copies the updated index.html file to EC2.
+It copies the updated index.html file to Ubuntu EC2.
 
 Refresh the browser to verify the updated website.
 
@@ -739,10 +755,10 @@ Test website locally
 Push code to GitHub
           |
           v
-Launch AWS EC2
+Launch Ubuntu EC2
           |
           v
-Install Apache
+Install Apache (apache2)
           |
           v
 Configure GitHub Secrets
@@ -760,7 +776,7 @@ Checkout Code
 Copy index.html using SCP
           |
           v
-EC2 /var/www/html
+Ubuntu EC2 /var/www/html
           |
           v
 Apache Web Server
@@ -772,7 +788,8 @@ Education Digital App
 Open Website in Browser
 
 
-IMPORTANT TERMS
+============================================================
+                 IMPORTANT TERMS
 ============================================================
 
 1. HTML:
@@ -795,25 +812,32 @@ IMPORTANT TERMS
 
    Provides the cloud server.
 
-6. Apache:
+6. Ubuntu:
 
-   Serves the HTML website.
+   Operating system installed on the EC2 instance.
 
-7. SCP:
+7. Apache:
+
+   Web server used to serve the HTML website.
+
+8. SCP:
 
    Copies files from GitHub Actions runner to EC2.
 
-8. SSH:
+9. SSH:
 
    Provides secure remote server access.
 
-9. GitHub Secrets:
+10. GitHub Secrets:
 
-   Stores sensitive connection information.
+    Stores sensitive connection information.
 
-10. CI/CD:
+11. CI/CD:
 
     Automates software delivery and deployment.
+
+
+
 
 
 
