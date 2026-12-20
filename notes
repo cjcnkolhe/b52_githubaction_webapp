@@ -1,803 +1,477 @@
-EDUCATION  APP USING GITHUB ACTIONS
-===================================
+====================================================
+       DEPLOY WEBSITE ON AWS EC2 USING GITHUB ACTIONS
+====================================================
 
-Create a simple Education Digital App using HTML.
-Deploy the website on AWS EC2 using GitHub Actions.
+1. AIM
+----------------------------------------------------
 
-Whenever a developer updates the index.html file and
-pushes the changes to GitHub, GitHub Actions automatically
-copies the updated file to the AWS EC2 server.
+Deploy a static HTML website on an AWS EC2 instance using GitHub Actions.
+
+Whenever a developer updates the index.html file and pushes changes to GitHub, GitHub Actions automatically deploys the updated website to EC2.
+
+This process is called Continuous Deployment (CD).
 
 
-PROJECT STRUCTURE
-=================
+2. REQUIREMENTS
+----------------------------------------------------
+
+1. AWS Account - Used to create and manage the EC2 instance.
+2. GitHub Account - Used to store project source code.
+3. Ubuntu EC2 - Used to host the static HTML website.
+4. Git - Used to manage and upload project code.
+5. GitHub Actions - Used to automate website deployment.
+6. PEM File - Used to securely connect to the EC2 instance.
+
+
+3. CREATE PROJECT DIRECTORY
+----------------------------------------------------
+
+Create a project directory named education-digital-app.
+
+Project Structure:
 
 education-digital-app
-        |
-        |---- index.html
-        |
-        |---- .github
-                 |
-                 |---- workflows
-                          |
-                          |---- deploy.yml
+       |
+       |---- index.html
+       |
+       |---- .github
+                |
+                |---- workflows
+                         |
+                         |---- deploy.yml
 
 
+4. CREATE index.html FILE
+----------------------------------------------------
 
-============================================================
-STEP 1: CREATE PROJECT FOLDER
-============================================================
+Create a file named index.html inside the project directory.
 
-Create a folder on your computer.
+File Content:
 
-Project Name:
-
-   b52_githubaction_webapp
-
-Open this folder in VS Code.
-
-
-============================================================
-STEP 2: CREATE index.html FILE
-============================================================
-
-Create a file named:
-
-   index.html
-
-Add the following HTML code.
-
-
-------------------------------------------------------------
-                    index.html
-------------------------------------------------------------
+----------------------------------------------------
 
 <!DOCTYPE html>
 <html>
 <head>
-
     <title>Education Digital App</title>
-
-    <style>
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-        }
-
-        header {
-            background: #173b70;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
-
-        nav {
-            background: #245493;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-        }
-
-        .welcome {
-            text-align: center;
-            padding: 30px;
-        }
-
-        .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            width: 220px;
-            padding: 20px;
-            text-align: center;
-            border-radius: 8px;
-        }
-
-        button {
-            background: #245493;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            cursor: pointer;
-        }
-
-        footer {
-            background: #173b70;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-
-    </style>
-
 </head>
-
 <body>
 
-    <header>
-        <h1>Education Digital App</h1>
-        <p>Learn Today, Lead Tomorrow</p>
-    </header>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#courses">Courses</a>
-        <a href="#materials">Study Materials</a>
-        <a href="#assignments">Assignments</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <section class="welcome" id="home">
-
-        <h2>Welcome to Education Digital App</h2>
-
-        <p>Your Online Learning Platform</p>
-
-    </section>
-
-    <section class="container" id="courses">
-
-        <div class="card">
-            <h3>Java Course</h3>
-            <p>Learn Core Java and Advanced Java.</p>
-            <button onclick="showMessage('Java Course')">
-                Explore
-            </button>
-        </div>
-
-        <div class="card">
-            <h3>Python Course</h3>
-            <p>Learn Python Programming.</p>
-            <button onclick="showMessage('Python Course')">
-                Explore
-            </button>
-        </div>
-
-        <div class="card">
-            <h3>AWS Course</h3>
-            <p>Learn AWS Cloud Services.</p>
-            <button onclick="showMessage('AWS Course')">
-                Explore
-            </button>
-        </div>
-
-        <div class="card">
-            <h3>DevOps Course</h3>
-            <p>Learn Git, Jenkins, Docker and Kubernetes.</p>
-            <button onclick="showMessage('DevOps Course')">
-                Explore
-            </button>
-        </div>
-
-    </section>
-
-    <section class="welcome" id="materials">
-
-        <h2>Study Materials</h2>
-        <p>Access Notes and Tutorials.</p>
-
-    </section>
-
-    <section class="welcome" id="assignments">
-
-        <h2>Assignments</h2>
-        <p>Practice and Improve Your Skills.</p>
-
-    </section>
-
-    <section class="welcome" id="contact">
-
-        <h2>Contact Us</h2>
-        <p>support@educationapp.com</p>
-
-    </section>
-
-    <footer>
-
-        <p>Copyright 2026 Education Digital App</p>
-
-    </footer>
-
-    <script>
-
-        function showMessage(course) {
-            alert("Welcome to " + course);
-        }
-
-    </script>
+    <h1>Welcome to Education Digital App</h1>
+    <h2>DevOps Training Institute</h2>
+    <p>Learn AWS, Docker and Kubernetes.</p>
 
 </body>
 </html>
 
+----------------------------------------------------
 
-============================================================
-STEP 3: TEST WEBSITE LOCALLY
-============================================================
+HTML is used to create the structure and content of a website.
 
-1. Open the project folder.
-2. Double-click index.html.
-3. The website opens in your browser.
-4. Verify the courses and navigation links.
-5. Click the Explore buttons to test them.
+The index.html file contains the information displayed to website visitors.
 
-============================================================
-STEP 4: CREATE GITHUB REPOSITORY
-============================================================
 
-1. Login to GitHub.
-2. Click New Repository.
-3. Enter the repository name:
+5. CREATE AWS EC2 INSTANCE
+----------------------------------------------------
 
-   b52_githubaction_webapp
+Login to the AWS Management Console and open the EC2 service.
 
-4. Select Public or Private.
-5. Click Create Repository.
+Click Launch Instance and enter the following configuration.
 
-GitHub Repository URL:
+Name          : Education-Web-Server
+AMI           : Ubuntu Server
+Instance Type : t2.micro
+Key Pair      : Create new key pair
 
-https://github.com/cjcnkolhe/b52_githubaction_webapp.git
+Security Group:
 
+SSH  : Port 22
+HTTP : Port 80
 
-============================================================
-STEP 5: PUSH PROJECT TO GITHUB
-============================================================
+Click Launch Instance to create the EC2 server.
 
-Open VS Code terminal inside the project folder.
+EC2 is a virtual server provided by AWS that we use to host our website.
 
-Execute the following commands.
+SSH port 22 is used to connect to the EC2 instance, and HTTP port 80 is used to access the website.
 
 
-1. Initialize Git:
+6. CONNECT TO EC2 INSTANCE
+----------------------------------------------------
 
-   git init
+Open Git Bash or PowerShell on your local machine.
 
+Go to the directory where the downloaded PEM file is available.
 
-2. Add project files:
+Command:
 
-   git add .
+cd Downloads
 
+Connect to EC2:
 
-3. Commit the files:
+ssh -i education-key.pem ubuntu@PUBLIC-IP
 
-   git commit -m "Create Education App"
+SSH is used to securely connect to the EC2 instance using the private key.
 
+The ubuntu username is used to connect to the Ubuntu EC2 server.
 
-4. Rename the branch:
 
-   git branch -M master
+7. INSTALL APACHE WEB SERVER
+----------------------------------------------------
 
+Update Ubuntu packages:
 
-5. Connect the GitHub repository:
+sudo apt update
 
-   git remote add origin https://github.com/cjcnkolhe/b52_githubaction_webapp.git
+This command updates the available package information from Ubuntu repositories.
 
+Install Apache:
 
-6. Push the code:
+sudo apt install apache2 -y
 
-   git push -u origin master
+This command installs the Apache web server on the EC2 instance.
 
+Start Apache:
 
-Verify:
+sudo systemctl start apache2
 
-   Open your GitHub repository.
+This command starts the Apache web server.
 
-   Check whether index.html is available.
+Enable Apache:
 
+sudo systemctl enable apache2
 
-============================================================
-STEP 6: LAUNCH AWS EC2 INSTANCE
-============================================================
+This command automatically starts Apache whenever the EC2 instance restarts.
 
-1. Login to AWS Console.
+Check Apache Status:
 
-2. Open EC2 service.
+sudo systemctl status apache2
 
-3. Click Launch Instance.
+This command checks whether the Apache web server is running successfully.
 
-4. Enter the following details:
 
-   Name          : Education-App
-
-   AMI           : Ubuntu Server 24.04 LTS
-
-   Instance Type : t3.micro
-
-   Key Pair      : Create new key pair
-
-5. Configure Security Group.
-
-   Add inbound rules:
-
-   SSH     : Port 22
-   HTTP    : Port 80
-
-6. Restrict SSH access to an appropriate trusted source.
-
-7. Click Launch Instance.
-
-8. Wait until the instance state becomes Running.
-
-9. Copy the EC2 Public IPv4 address.
-
-
-============================================================
-STEP 7: CONNECT TO UBUNTU EC2 INSTANCE
-============================================================
-
-Open PowerShell or Git Bash.
-
-Go to the folder where the PEM file is saved.
-
-Execute:
-
-   ssh -i education-key.pem ubuntu@YOUR-EC2-PUBLIC-IP
-
-
-Replace:
-
-   education-key.pem
-
-With your actual PEM file name.
-
-Replace:
-
-   YOUR-EC2-PUBLIC-IP
-
-With your EC2 public IPv4 address.
-
-
-NOTE:
-
-Ubuntu uses ubuntu as its default SSH username.
-
-
-============================================================
-STEP 8: INSTALL APACHE WEB SERVER
-============================================================
-
-After connecting to Ubuntu EC2, execute these commands.
-
-
-1. Update package information:
-
-   sudo apt update -y
-
-
-2. Upgrade installed packages (optional):
-
-   sudo apt upgrade -y
-
-
-3. Install Apache:
-
-   sudo apt install apache2 -y
-
-
-4. Start Apache:
-
-   sudo systemctl start apache2
-
-
-5. Enable Apache:
-
-   sudo systemctl enable apache2
-
-
-6. Check Apache status:
-
-   sudo systemctl status apache2
-
-
-7. Give Ubuntu user ownership of the website directory:
-
-   sudo chown -R ubuntu:ubuntu /var/www/html
-
+8. CONFIGURE WEBSITE DIRECTORY PERMISSIONS
+----------------------------------------------------
 
 Apache website directory:
 
-   /var/www/html
+/var/www/html
 
-Apache service name:
+Execute:
 
-   apache2
+sudo chown -R ubuntu:ubuntu /var/www/html
+
+This command gives the ubuntu user ownership of the Apache website directory.
+
+GitHub Actions connects using the ubuntu user and needs permission to update website files.
 
 
-============================================================
-STEP 9: CREATE GITHUB SECRETS
-============================================================
+9. TEST APACHE WEB SERVER
+----------------------------------------------------
 
-Open your GitHub repository.
+Open a web browser and enter the following URL.
 
-Go to:
+http://EC2-PUBLIC-IP
 
-   Settings
-       |
-       Secrets and variables
-       |
-       Actions
-       |
-       New repository secret
+Apache displays its default welcome page when the web server is working correctly.
 
+
+10. CREATE GITHUB REPOSITORY
+----------------------------------------------------
+
+Login to your GitHub account and click New Repository.
+
+Repository Name:
+
+education-digital-app
+
+Select Public or Private visibility and click Create Repository.
+
+GitHub stores our project files and tracks changes made by developers.
+
+
+11. PUSH PROJECT CODE TO GITHUB
+----------------------------------------------------
+
+Open Git Bash inside the project directory.
+
+STEP 1: Initialize Git
+
+git init
+
+Initializes a new local Git repository inside the project directory.
+
+STEP 2: Add Project Files
+
+git add .
+
+Adds all project files to the Git staging area.
+
+STEP 3: Commit Project Files
+
+git commit -m "Initial website commit"
+
+Saves the staged project changes in Git history.
+
+STEP 4: Rename Branch
+
+git branch -M main
+
+Renames the current Git branch to main.
+
+STEP 5: Connect GitHub Repository
+
+git remote add origin https://github.com/USERNAME/education-digital-app.git
+
+Connects the local Git repository to the GitHub remote repository.
+
+STEP 6: Push Code
+
+git push -u origin main
+
+Uploads the local project files to the GitHub main branch.
+
+
+12. CREATE GITHUB SECRETS
+----------------------------------------------------
+
+Open the GitHub repository and navigate to Settings.
+
+Select Secrets and variables, then open Actions and click New repository secret.
 
 Create the following three secrets.
 
-
 SECRET 1:
 
-   Name  : EC2_HOST
+Name  : EC2_HOST
+Value : EC2 Public IPv4 Address
 
-   Value : EC2 Public IPv4 address
-
+Stores the public IP address of the EC2 instance for SSH connectivity.
 
 SECRET 2:
 
-   Name  : EC2_USER
+Name  : EC2_USER
+Value : ubuntu
 
-   Value : ubuntu
-
+Stores the SSH username used to connect to the Ubuntu EC2 instance.
 
 SECRET 3:
 
-   Name  : EC2_KEY
+Name  : EC2_KEY
+Value : Complete PEM private key content
 
-   Value : Complete PEM private key content
+Stores the complete private key content used for SSH authentication.
 
+Open the PEM file using Notepad, copy the complete content, and paste it into the EC2_KEY secret.
 
-IMPORTANT:
-
-1. Open your PEM file using a text editor.
-2. Copy the complete private key content.
-3. Include the BEGIN and END lines.
-4. Paste the content into the EC2_KEY secret.
-5. Never upload the PEM private key to your GitHub repository.
+Never upload or expose the PEM private key in the GitHub repository.
 
 
-============================================================
-STEP 10: CREATE deploy.yml FILE
-============================================================
+13. CREATE GITHUB ACTIONS WORKFLOW
+----------------------------------------------------
 
-Inside your project, create the following folders:
+Create the following directory and workflow file inside the project.
 
-   .github
-       |
-       |---- workflows
-                 |
-                 |---- deploy.yml
+File Path:
 
+.github/workflows/deploy.yml
 
-Complete project structure:
+Add the following YAML configuration.
 
-   b52_githubaction_webapp
-        |
-        |---- index.html
-        |
-        |---- .github
-                 |
-                 |---- workflows
-                          |
-                          |---- deploy.yml
+----------------------------------------------------
 
+name: Deploy Website to EC2
 
-Add the following code inside deploy.yml.
-
-
-------------------------------------------------------------
-                    deploy.yml
-------------------------------------------------------------
-
-# Workflow name
-name: Deploy Education App
-
-# Trigger workflow when code is pushed to master
 on:
   push:
     branches:
-      - master
+      - main
 
-# Define deployment job
 jobs:
-
   deploy:
-
-    # GitHub hosted Ubuntu runner
     runs-on: ubuntu-latest
 
     steps:
 
-      # Step 1: Checkout source code
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      # Step 2: Copy index.html to Ubuntu EC2
-      - name: Copy files via SCP
-        uses: appleboy/scp-action@v0.1.7
+      - name: Deploy Website
+        uses: appleboy/scp-action@v1
         with:
-
-          # EC2 public IP
           host: ${{ secrets.EC2_HOST }}
-
-          # Ubuntu EC2 username
           username: ${{ secrets.EC2_USER }}
-
-          # EC2 private key
           key: ${{ secrets.EC2_KEY }}
-
-          # Source HTML file
           source: "index.html"
-
-          # Destination directory
           target: "/var/www/html"
 
+----------------------------------------------------
 
-============================================================
-STEP 11: PUSH deploy.yml TO GITHUB
-============================================================
 
-Open VS Code terminal.
+14. UNDERSTAND GITHUB ACTIONS WORKFLOW
+----------------------------------------------------
 
-Execute:
+name - Defines the name of the GitHub Actions workflow.
 
-   git add .
+on - Specifies the event that triggers the workflow.
 
-   git commit -m "Add GitHub Actions workflow"
+push - Starts the workflow whenever code is pushed to GitHub.
 
-   git push origin master
+branches - Specifies which Git branch should trigger the workflow.
 
+main - Runs the workflow whenever changes are pushed to the main branch.
 
-NOTE:
+jobs - Defines the tasks that GitHub Actions must execute.
 
-The workflow is configured for the master branch.
+deploy - Defines the job responsible for deploying the website to EC2.
 
-Therefore, push code to master.
+runs-on - Specifies the virtual machine used to execute the deployment job.
 
+ubuntu-latest - Uses a GitHub-hosted Ubuntu virtual machine to run the workflow.
 
-============================================================
-STEP 12: CHECK GITHUB ACTIONS
-============================================================
+steps - Defines the individual tasks executed during the deployment process.
 
-1. Open your GitHub repository.
 
-2. Click the Actions tab.
+15. UNDERSTAND CHECKOUT ACTION
+----------------------------------------------------
 
-3. Find the workflow:
+uses: actions/checkout@v4
 
-   Deploy Education App
+This action downloads the latest repository source code to the GitHub Actions runner.
 
-4. Click the workflow run.
+It makes the index.html file available for the deployment process.
 
-5. Open the deploy job.
 
-6. Check the deployment steps.
+16. UNDERSTAND SCP ACTION
+----------------------------------------------------
 
-Expected result:
+uses: appleboy/scp-action@v1
 
-   Checkout Code       : Success
+SCP stands for Secure Copy Protocol and is used to transfer files securely between servers.
 
-   Copy files via SCP  : Success
+This action copies the index.html file from GitHub Actions to the AWS EC2 instance.
 
 
-If both steps are successful, the HTML file
-has been copied to the EC2 website directory.
+17. UNDERSTAND SCP CONFIGURATION
+----------------------------------------------------
 
+host - Reads the EC2 public IP address from the EC2_HOST GitHub Secret.
 
-============================================================
-STEP 13: VERIFY WEBSITE
-============================================================
+username - Reads the SSH username from the EC2_USER GitHub Secret.
 
-Open your browser.
+key - Reads the private SSH key from the EC2_KEY GitHub Secret.
 
-Enter:
+source - Specifies the index.html file that must be copied to EC2.
 
-   http://YOUR-EC2-PUBLIC-IP
+target - Specifies the destination directory /var/www/html on the EC2 instance.
 
 
-Replace YOUR-EC2-PUBLIC-IP with your actual EC2 IP address.
+18. PUSH WORKFLOW FILE TO GITHUB
+----------------------------------------------------
 
-Expected result:
+Execute the following commands from the project directory.
 
-   Education Digital App website should open.
+git add .
 
+Adds the new GitHub Actions workflow file to the staging area.
 
-============================================================
-STEP 14: UPDATE WEBSITE AUTOMATICALLY
-============================================================
+git commit -m "Add deployment workflow"
 
-Open index.html in VS Code.
+Saves the deployment workflow configuration in Git history.
 
-Find the old heading.
+git push origin main
 
+Uploads the workflow file to the GitHub main branch.
 
-OLD CODE:
+GitHub detects the push event and starts the configured workflow.
 
-   <h1>Education Digital App</h1>
 
+19. CHECK GITHUB ACTIONS
+----------------------------------------------------
 
-Replace it with:
+Open the GitHub repository and click the Actions tab.
 
+Select the Deploy Website to EC2 workflow to check its execution.
 
-NEW CODE:
+The Checkout Code step downloads the repository files to the runner.
 
-   <h1>Welcome to VEDIT Education App</h1>
+The Deploy Website step copies index.html to the EC2 server.
 
+A green tick mark indicates that the workflow completed successfully.
 
-Save the file.
 
-Execute the following Git commands:
+20. VERIFY WEBSITE DEPLOYMENT
+----------------------------------------------------
 
+Open a web browser and enter the following URL.
 
-1. Add updated files:
+http://EC2-PUBLIC-IP
 
-   git add .
+Expected Output:
 
+Welcome to Education Digital App
 
-2. Commit changes:
+DevOps Training Institute
 
-   git commit -m "Update Education Digital App"
+Learn AWS, Docker and Kubernetes.
 
+Apache reads the index.html file from /var/www/html and displays the website in the browser.
 
-3. Push changes to GitHub:
 
-   git push origin master
+21. TEST AUTOMATIC DEPLOYMENT
+----------------------------------------------------
 
+Open index.html and update the website content.
 
-WHAT HAPPENS NOW?
+Example:
 
-1. Developer pushes updated code to GitHub.
-2. GitHub detects the push to master.
-3. GitHub Actions automatically starts.
-4. GitHub Actions checks out the latest code.
-5. SCP copies the updated index.html file.
-6. The file is copied to Ubuntu EC2.
-7. Apache serves the updated website.
+<h1>Welcome to DevOps Training</h1>
+<p>Learn AWS and Cloud Computing.</p>
 
-Refresh the browser.
+Save the updated file and execute the following commands.
 
-You should see:
+git add .
 
-   Welcome to VEDIT Education App
+git commit -m "Update website content"
 
+git push origin main
 
-============================================================
-IMPORTANT CONFIGURATION
-============================================================
+GitHub detects the new push and automatically starts the deployment workflow.
 
-Operating System       : Ubuntu Server 24.04 LTS
+GitHub Actions copies the updated index.html file to the EC2 website directory.
 
-SSH Username           : ubuntu
+Refresh the browser to view the updated website.
 
-Package Manager        : apt
 
-Apache Package         : apache2
+22. CI/CD WORKFLOW
+----------------------------------------------------
 
-Apache Service         : apache2
-
-Website Directory      : /var/www/html
-
-Directory Owner        : ubuntu
-
-Git Branch             : master
-
-Workflow Trigger       : master
-
-GitHub Runner          : ubuntu-latest
-
-Deployment Method      : SCP
-
-Deployment Destination : /var/www/html
-
-
-============================================================
-IMPORTANT UBUNTU COMMANDS
-============================================================
-
-1. Update packages:
-
-   sudo apt update -y
-
-
-2. Upgrade packages:
-
-   sudo apt upgrade -y
-
-
-3. Install Apache:
-
-   sudo apt install apache2 -y
-
-
-4. Start Apache:
-
-   sudo systemctl start apache2
-
-
-5. Enable Apache:
-
-   sudo systemctl enable apache2
-
-
-6. Check Apache status:
-
-   sudo systemctl status apache2
-
-
-7. Set website directory permission:
-
-   sudo chown -R ubuntu:ubuntu /var/www/html
-
-
-8. List website files:
-
-   ls -l /var/www/html
-
-
-9. Restart Apache:
-
-   sudo systemctl restart apache2
-
-
-============================================================
-FINAL DEPLOYMENT FLOW
-============================================================
-
-Developer creates index.html
-          |
-          v
-Test website locally
-          |
-          v
-Push code to GitHub (master)
-          |
-          v
-Launch Ubuntu EC2
-          |
-          v
-Install Apache using apt
-          |
-          v
-Configure GitHub Secrets
-          |
-          v
-Create deploy.yml
-          |
-          v
-Push deploy.yml to GitHub
-          |
-          v
-GitHub Actions Trigger
-          |
-          v
-Checkout Code
-          |
-          v
-Copy index.html using SCP
-          |
-          v
-Ubuntu EC2 /var/www/html
-          |
-          v
-Apache Web Server
-          |
-          v
-Education Digital App
-          |
-          v
-Open Website in Browser
-
-
-
-
+Developer updates index.html
+             |
+             v
+        Git Commit
+             |
+             v
+         Git Push
+             |
+             v
+      GitHub Repository
+             |
+             v
+       GitHub Actions
+             |
+             v
+       Checkout Code
+             |
+             v
+        SCP Action
+             |
+             v
+          AWS EC2
+             |
+             v
+     Apache Web Server
+             |
+             v
+       Updated Website
 
 
